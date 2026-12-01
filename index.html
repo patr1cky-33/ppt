@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aldehyde(뷰티르알데하이드) 합성 예비 발표</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: #F1F5F9;
+      color: #0F172A;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* Slide transition */
+    .slide {
+      display: none;
+      animation: fadeIn 0.22s ease-out;
+    }
+    .slide.active {
+      display: flex;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Custom subtle scrollbar for smaller screens inside 16:9 viewport */
+    .slide-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .slide-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .slide-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+
+    /* Fullscreen presentation styling */
+    :fullscreen #presentation-wrapper {
+      background-color: #0F172A;
+      padding: 0;
+      height: 100vh;
+    }
+    :fullscreen #slide-stage {
+      max-width: 100vw;
+      max-height: 100vh;
+      width: min(100vw, calc(100vh * 16 / 9));
+      height: min(100vh, calc(100vw * 9 / 16));
+      border-radius: 0;
+      box-shadow: none;
+      border: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Main Presentation Wrapper -->
+  <div id="presentation-wrapper" class="w-full min-h-screen flex flex-col items-center justify-center p-2 sm:p-4 md:p-6 gap-3">
+
+    <!-- 16:9 Slide Stage (Pure White Background for ALL slides) -->
+    <main id="slide-stage" class="relative w-full max-w-[1200px] aspect-video bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden flex flex-col">
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 1: 표지 (흰색 배경) -->
+      <!-- ========================================================= -->
+      <section class="slide active w-full h-full bg-white flex-col justify-between p-8 sm:p-12 md:p-16 slide-scroll overflow-y-auto" data-title="1. 표지">
+        <div class="flex items-center justify-between">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-xs sm:text-sm font-bold tracking-wide">
+            <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+            유기화학실험 예비 발표
+          </span>
+          <span class="text-xs sm:text-sm font-medium text-slate-400">Organic Chemistry Lab</span>
+        </div>
+
+        <div class="my-auto py-4">
+          <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-slate-900 tracking-tight leading-tight">
+            Aldehyde 합성
+          </h1>
+          <div class="w-16 h-1.5 bg-blue-600 rounded-full mt-5 mb-6"></div>
+          <p class="text-lg sm:text-xl md:text-2xl font-semibold text-slate-800 leading-snug max-w-4xl">
+            1-뷰탄올(n-Butyl alcohol)의 크롬산 산화 반응을 통한 뷰티르알데하이드(Butyraldehyde)의 합성 및 정제
+          </p>
+          <p class="text-sm sm:text-base md:text-lg text-slate-500 mt-3 font-normal">
+            Synthesis and Purification of Butyraldehyde via Chromic Acid Oxidation of 1-Butanol
+          </p>
+        </div>
+
+        <div class="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-600 font-medium">
+          <div>실험 일시: <span class="text-slate-900 font-semibold">2026년 11월 27일 (금)</span></div>
+          <div>발표자 / 조원</div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 2: 실험 목적 -->
+      <!-- ========================================================= -->
+      <section class="slide w-full h-full bg-white flex-col p-6 sm:p-10 md:p-12 slide-scroll overflow-y-auto" data-title="2. 실험 목적">
+        <div class="mb-6">
+          <p class="text-xs sm:text-sm font-bold text-blue-600 uppercase tracking-wider mb-1">01. 실험 목적</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800">이론적 이해와 핵심 실험 테크닉 습득</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 flex-1 items-stretch">
+          <!-- 이론적 목적 -->
+          <div class="bg-white border border-slate-200 rounded-xl p-6 sm:p-7 flex flex-col justify-start shadow-sm">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-10 h-10 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600 font-bold text-lg">
+                1
+              </div>
+              <h3 class="text-lg sm:text-xl font-bold text-slate-800">이론적 목적</h3>
+            </div>
+            <ul class="space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed">
+              <li class="flex items-start gap-2.5">
+                <span class="text-blue-600 font-bold mt-0.5">•</span>
+                <span>1차 알코올인 1-뷰탄올을 크롬산(H<sub>2</sub>CrO<sub>4</sub>) 산화제로 산화시켜 알데하이드(뷰티르알데하이드)를 합성하는 반응 원리와 메커니즘 이해</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-blue-600 font-bold mt-0.5">•</span>
+                <span>수용액 조건에서 카복실산(뷰티르산)으로 과산화(Over-oxidation)되는 부반응 원인 파악 및 끓는점 차이를 이용한 실시간 증류 제어 원리 이해</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- 실험 테크닉적 목적 -->
+          <div class="bg-white border border-slate-200 rounded-xl p-6 sm:p-7 flex flex-col justify-start shadow-sm">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-10 h-10 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-800 font-bold text-lg">
+                2
+              </div>
+              <h3 class="text-lg sm:text-xl font-bold text-slate-800">실험 테크닉적 목적</h3>
+            </div>
+            <ul class="space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed">
+              <li class="flex items-start gap-2.5">
+                <span class="text-blue-600 font-bold mt-0.5">•</span>
+                <span>얼음 중탕(Ice-bath)을 이용한 발열성 크롬산 산화제 안전 제조 및 적가깔때기(Dropping funnel)로 반응 속도·온도 제어 기법 습득</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-blue-600 font-bold mt-0.5">•</span>
+                <span>분별깔때기를 이용한 산 중화 세척(Na<sub>2</sub>CO<sub>3</sub>), 염석 효과(NaCl), 무수 MgSO<sub>4</sub> 건조 및 분별증류 정제 기법 체득</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 3: 실험 원리 ① - 과산화 방지 및 끓는점 비교 -->
+      <!-- ========================================================= -->
+      <section class="slide w-full h-full bg-white flex-col p-6 sm:p-10 md:p-12 slide-scroll overflow-y-auto" data-title="3. 실험 원리 ① (끓는점 비교)">
+        <div class="mb-5">
+          <p class="text-xs sm:text-sm font-bold text-blue-600 uppercase tracking-wider mb-1">02. 실험 원리 ①</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800">과산화 방지 및 끓는점 비교</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 flex-1 items-center">
+          <!-- Left Text -->
+          <div class="md:col-span-6 space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed">
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60">
+              <p class="font-bold text-slate-800 mb-1">• 2차 알코올 산화 → 케톤</p>
+              <p class="text-slate-600 text-sm">α-수소가 없어 추가 산화 없이 안정</p>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60">
+              <p class="font-bold text-slate-800 mb-1">• 1차 알코올 산화 → 알데하이드 (과산화 위험)</p>
+              <p class="text-slate-600 text-sm">알데하이드 생성 후, 물이 존재하면 수화물(Geminal diol, R-CH(OH)<sub>2</sub>)을 거쳐 카복실산(R-COOH)으로 과산화되기 쉬움</p>
+            </div>
+            <div class="p-4 rounded-xl border border-blue-200 bg-blue-50/60">
+              <p class="font-bold text-blue-800 mb-1">• 핵심 전략 (실시간 증류)</p>
+              <p class="text-slate-700 text-sm">반응물과 생성물의 끓는점 차이를 이용해 뷰티르알데하이드가 생성되는 즉시 기화·증류시켜 반응계에서 제거</p>
+            </div>
+          </div>
+
+          <!-- Right Visual: Inline SVG Bar Comparison -->
+          <div class="md:col-span-6 border border-slate-200 rounded-xl p-5 bg-white flex flex-col justify-center">
+            <h3 class="text-base font-bold text-slate-800 mb-3 text-center">반응물 vs 생성물 끓는점 비교 (약 43 °C 차이)</h3>
+            <svg viewBox="0 0 460 250" class="w-full h-auto" role="img" aria-label="1-뷰탄올과 뷰티르알데하이드의 끓는점 비교 막대그래프">
+              <!-- Grid lines -->
+              <line x1="60" y1="30" x2="430" y2="30" stroke="#E2E8F0" stroke-dasharray="4 4" />
+              <line x1="60" y1="80" x2="430" y2="80" stroke="#E2E8F0" stroke-dasharray="4 4" />
+              <line x1="60" y1="130" x2="430" y2="130" stroke="#E2E8F0" stroke-dasharray="4 4" />
+              <line x1="60" y1="180" x2="430" y2="180" stroke="#94A3B8" stroke-width="1.5" />
+
+              <!-- Y-axis labels -->
+              <text x="50" y="34" text-anchor="end" font-size="11" fill="#64748B">140°C</text>
+              <text x="50" y="84" text-anchor="end" font-size="11" fill="#64748B">100°C</text>
+              <text x="50" y="134" text-anchor="end" font-size="11" fill="#64748B">60°C</text>
+              <text x="50" y="184" text-anchor="end" font-size="11" fill="#64748B">20°C</text>
+
+              <!-- Bar 1: 1-뷰탄올 (117.7 °C -> y = 180 - (117.7-20)*1.25 = 57.9) -->
+              <rect x="115" y="58" width="84" height="122" rx="8" fill="#475569" />
+              <text x="157" y="48" text-anchor="middle" font-size="14" font-weight="800" fill="#1E293B">117.7 °C</text>
+              <text x="157" y="202" text-anchor="middle" font-size="13" font-weight="700" fill="#1E293B">1-뷰탄올 (반응물)</text>
+              <text x="157" y="220" text-anchor="middle" font-size="11" fill="#64748B">분자 간 수소결합 O</text>
+              <text x="157" y="235" text-anchor="middle" font-size="11" fill="#64748B">→ 높은 끓는점</text>
+
+              <!-- Bar 2: 뷰티르알데하이드 (74.8 °C -> y = 180 - (74.8-20)*1.25 = 111.5) -->
+              <rect x="285" y="111.5" width="84" height="68.5" rx="8" fill="#2563EB" />
+              <text x="327" y="101" text-anchor="middle" font-size="14" font-weight="800" fill="#2563EB">74.8 °C</text>
+              <text x="327" y="202" text-anchor="middle" font-size="13" font-weight="700" fill="#2563EB">뷰티르알데하이드 (생성물)</text>
+              <text x="327" y="220" text-anchor="middle" font-size="11" fill="#2563EB">분자 간 수소결합 X</text>
+              <text x="327" y="235" text-anchor="middle" font-size="11" fill="#2563EB">→ 낮은 끓는점 (즉시 기화)</text>
+
+              <!-- Difference Callout -->
+              <line x1="205" y1="58" x2="275" y2="58" stroke="#94A3B8" stroke-dasharray="3 3" />
+              <line x1="240" y1="58" x2="240" y2="111.5" stroke="#EF4444" stroke-width="2" />
+              <polygon points="240,58 236,65 244,65" fill="#EF4444" />
+              <polygon points="240,111.5 236,104.5 244,104.5" fill="#EF4444" />
+              <rect x="206" y="75" width="68" height="20" rx="4" fill="#FEF2F2" stroke="#FECACA" />
+              <text x="240" y="89" text-anchor="middle" font-size="11" font-weight="700" fill="#DC2626">약 43 °C</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 4: 실험 원리 ② - 크롬산 산화 반응 메커니즘 -->
+      <!-- ========================================================= -->
+      <section class="slide w-full h-full bg-white flex-col p-6 sm:p-10 md:p-12 slide-scroll overflow-y-auto" data-title="4. 실험 원리 ② (산화 메커니즘)">
+        <div class="mb-5">
+          <p class="text-xs sm:text-sm font-bold text-blue-600 uppercase tracking-wider mb-1">02. 실험 원리 ②</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800">크롬산 산화 반응 메커니즘</h2>
+        </div>
+
+        <!-- Highlighted Reaction Box -->
+        <div class="w-full rounded-xl bg-blue-50 border border-blue-200 px-5 py-4 mb-6 text-center">
+          <p class="text-base sm:text-lg md:text-xl font-bold text-slate-900 tracking-wide">
+            3 CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>OH + 2 H<sub>2</sub>CrO<sub>4</sub> + 6 H<sup>+</sup>
+            <span class="mx-2 text-blue-600">→</span>
+            3 CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CHO + 2 Cr<sup>3+</sup> + 8 H<sub>2</sub>O
+          </p>
+        </div>
+
+        <!-- 3 Step Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 flex-1 items-stretch">
+          <div class="border border-slate-200 rounded-xl p-5 bg-white flex flex-col justify-between shadow-sm">
+            <div>
+              <span class="inline-block px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-bold mb-3">1단계</span>
+              <h3 class="text-lg font-bold text-slate-800 mb-3">크롬산 에스터 형성</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                CrO<sub>3</sub> + H<sub>2</sub>O ⇄ H<sub>2</sub>CrO<sub>4</sub><br /><br />
+                1-뷰탄올이 크롬산을 공격하여 크롬산 에스터(R-CH<sub>2</sub>-O-CrO<sub>3</sub>H) 중간체 형성
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 text-xs font-semibold text-blue-600">
+              중간체: R-CH<sub>2</sub>-O-CrO<sub>3</sub>H
+            </div>
+          </div>
+
+          <div class="border border-blue-200 rounded-xl p-5 bg-white flex flex-col justify-between shadow-sm">
+            <div>
+              <span class="inline-block px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 text-xs font-bold mb-3">2단계 (속도 결정 단계, rds)</span>
+              <h3 class="text-lg font-bold text-slate-800 mb-3">E2 유사 제거 반응</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                물 분자(H<sub>2</sub>O)가 α-수소(H<sup>+</sup>)를 제거하며 C=O 이중결합 형성<br /><br />
+                → 알데하이드(R-CHO) 생성, Cr(VI) → Cr(IV) 환원
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 text-xs font-semibold text-blue-600">
+              생성물: R-CHO (뷰티르알데하이드)
+            </div>
+          </div>
+
+          <div class="border border-slate-200 rounded-xl p-5 bg-white flex flex-col justify-between shadow-sm">
+            <div>
+              <span class="inline-block px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 text-xs font-bold mb-3">3단계</span>
+              <h3 class="text-lg font-bold text-slate-800 mb-3">크로뮴 최종 환원</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                불안정한 Cr(IV)이 안정한 청록색 Cr<sup>3+</sup> 이온으로 환원
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-slate-700">
+              <span class="w-3.5 h-3.5 rounded-full bg-orange-500 inline-block"></span>
+              <span>주황/적갈색</span>
+              <span>→</span>
+              <span class="w-3.5 h-3.5 rounded-full bg-teal-600 inline-block"></span>
+              <span class="text-teal-700">청록색 변화</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 5: 실험 원리 ③ - 정제 기법의 원리 -->
+      <!-- ========================================================= -->
+      <section class="slide w-full h-full bg-white flex-col p-6 sm:p-10 md:p-12 slide-scroll overflow-y-auto" data-title="5. 실험 원리 ③ (정제 원리)">
+        <div class="mb-5">
+          <p class="text-xs sm:text-sm font-bold text-blue-600 uppercase tracking-wider mb-1">02. 실험 원리 ③</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800">정제 기법의 원리</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 flex-1">
+          <!-- Card 1 -->
+          <div class="border border-slate-200 rounded-xl p-5 bg-white flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="flex items-center gap-2.5 mb-2.5">
+                <span class="w-7 h-7 rounded-lg bg-blue-600 text-white text-sm font-bold flex items-center justify-center">1</span>
+                <h3 class="text-base sm:text-lg font-bold text-slate-800">탄산나트륨(Na<sub>2</sub>CO<sub>3</sub>) 중화 세척</h3>
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                증류액에 미량 섞인 부반응물(뷰티르산)과 황산을 중화하여 수용성 염(R-COONa)으로 수층 제거
+              </p>
+            </div>
+            <p class="mt-3 px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700">
+              2 R-COOH + Na<sub>2</sub>CO<sub>3</sub> → 2 R-COONa + H<sub>2</sub>O + CO<sub>2</sub>↑
+            </p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="border border-slate-200 rounded-xl p-5 bg-white flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="flex items-center gap-2.5 mb-2.5">
+                <span class="w-7 h-7 rounded-lg bg-blue-600 text-white text-sm font-bold flex items-center justify-center">2</span>
+                <h3 class="text-base sm:text-lg font-bold text-slate-800">염화나트륨(NaCl) 염석 효과 (Salting-out)</h3>
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                물에 약간 녹는(약 7 g/100 mL) 뷰티르알데하이드의 용해도를 낮추고 수층 밀도를 높여 유기층·수층 분리 촉진
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="border border-slate-200 rounded-xl p-5 bg-white flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="flex items-center gap-2.5 mb-2.5">
+                <span class="w-7 h-7 rounded-lg bg-blue-600 text-white text-sm font-bold flex items-center justify-center">3</span>
+                <h3 class="text-base sm:text-lg font-bold text-slate-800">무수 MgSO<sub>4</sub> 건조</h3>
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                분리된 유기층의 잔류 수분을 수화물(MgSO<sub>4</sub>·7H<sub>2</sub>O) 형태로 흡착 제거
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="border border-slate-200 rounded-xl p-5 bg-white flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="flex items-center gap-2.5 mb-2.5">
+                <span class="w-7 h-7 rounded-lg bg-blue-600 text-white text-sm font-bold flex items-center justify-center">4</span>
+                <h3 class="text-base sm:text-lg font-bold text-slate-800">분별증류 (Fractional Distillation)</h3>
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                미반응 1-뷰탄올(bp 117.7 °C) 등 고비점 불순물 제거 후 순수 뷰티르알데하이드(bp 74.8 °C) 수득
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 6: 시약 조사 - 핵심 요약 -->
+      <!-- ========================================================= -->
+      <section class="slide w-full h-full bg-white flex-col p-6 sm:p-10 md:p-12 slide-scroll overflow-y-auto" data-title="6. 시약 조사">
+        <div class="mb-4">
+          <p class="text-xs sm:text-sm font-bold text-blue-600 uppercase tracking-wider mb-1">03. 시약 조사</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800">주요 시약 물성 및 주의사항 요약</h2>
+        </div>
+
+        <div class="overflow-x-auto flex-1 flex items-center">
+          <table class="w-full border-collapse text-left text-xs sm:text-sm border border-slate-200 rounded-lg overflow-hidden">
+            <thead>
+              <tr class="bg-slate-800 text-white">
+                <th class="py-2.5 px-3.5 font-semibold">시약명</th>
+                <th class="py-2.5 px-3.5 font-semibold whitespace-nowrap">몰질량</th>
+                <th class="py-2.5 px-3.5 font-semibold whitespace-nowrap">주요 물성 (mp/bp, 밀도)</th>
+                <th class="py-2.5 px-3.5 font-semibold">주의사항 및 특징</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-3.5 font-bold text-slate-800">삼산화크로뮴 (CrO<sub>3</sub>)</td>
+                <td class="py-2.5 px-3.5 text-slate-700 whitespace-nowrap">99.99 g/mol</td>
+                <td class="py-2.5 px-3.5 text-slate-700 whitespace-nowrap">mp 197 °C, 밀도 2.70</td>
+                <td class="py-2.5 px-3.5 text-red-700 font-medium">강한 산화제, 발암성 6가 크로뮴(흄후드·중금속 폐기)</td>
+              </tr>
+              <tr class="bg-slate-50/50 hover:bg-slate-50">
+                <td class="py-2.5 px-3.5 font-bold text-slate-800">진한 황산 (H<sub>2</sub>SO<sub>4</sub>)</td>
+                <td class="py-2.5 px-3.5 text-slate-700 whitespace-nowrap">98.08 g/mol</td>
+                <td class="py-2.5 px-3.5 text-slate-700 whitespace-nowrap">bp 337 °C, 밀도 1.84</td>
+                <td class="py-2.5 px-3.5 text-red-700 font-medium">강부식성, 혼합 시 강한 발열(물/얼음에 천천히 적가)</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-3.5 font-bold text-slate-800">1-뷰탄올 (n-Butyl alcohol)</td>
+                <td class="py-2.5 px-3.5 text-slate-700 whitespace-nowrap">74.12 g/mol</td>
+                <td class="py-2.5 px-3.5 text-slate-700 whitespace-nowrap">bp 117.7 °C, 밀도 0.810</td>
+                <td class="py-2.5 px-3.5 text-slate-600">인화성 액체, 화기 엄금</td>
+              </tr>
+              <tr class="bg-blue-50/40 hover:bg-blue-50/70">
+                <td class="py-2.5 px-3.5 font-bold text-blue-700">뷰티르알데하이드 (생성물)</td>
+                <td class="py-2.5 px-3.5 text-blue-700 font-semibold whitespace-nowrap">72.11 g/mol</td>
+                <td class="py-2.5 px-3.5 text-blue-700 font-semibold whitespace-nowrap">bp 74.8 °C, 밀도 0.802</td>
+                <td class="py-2.5 px-3.5 text-blue-800 font-medium">고인화성·강한 휘발성, 냉각 회수 권장</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-3.5 font-bold text-slate-800">탄산나트륨 (Na<sub>2</sub>CO<sub>3</sub>)</td>
+                <td class="py-2.5 px-3.5 text-slate-700 whitespace-nowrap">105.99 g/mol</td>
+                <td class="py-2.5 px-3.5 text-slate-700 whitespace-nowrap">mp 851 °C, 밀도 2.54</td>
+                <td class="py-2.5 px-3.5 text-slate-600">산 중화 시 CO<sub>2</sub> 발생(분별깔때기 감압 필수)</td>
+              </tr>
+              <tr class="bg-slate-50/50 hover:bg-slate-50">
+                <td class="py-2.5 px-3.5 font-bold text-slate-800">염화나트륨 (NaCl)</td>
+                <td class="py-2.5 px-3.5 text-slate-700 whitespace-nowrap">58.44 g/mol</td>
+                <td class="py-2.5 px-3.5 text-slate-700 whitespace-nowrap">mp 801 °C, 밀도 2.16</td>
+                <td class="py-2.5 px-3.5 text-slate-600">염석 효과(Salting-out) 유도</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-3.5 font-bold text-slate-800">무수 황산마그네슘 (MgSO<sub>4</sub>)</td>
+                <td class="py-2.5 px-3.5 text-slate-700 whitespace-nowrap">120.37 g/mol</td>
+                <td class="py-2.5 px-3.5 text-slate-700 whitespace-nowrap">밀도 2.66</td>
+                <td class="py-2.5 px-3.5 text-slate-600">흡습성 강함(사용 즉시 밀폐 보관)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 7: 실험 기구 -->
+      <!-- ========================================================= -->
+      <section class="slide w-full h-full bg-white flex-col p-6 sm:p-10 md:p-12 slide-scroll overflow-y-auto" data-title="7. 실험 기구">
+        <div class="mb-6">
+          <p class="text-xs sm:text-sm font-bold text-blue-600 uppercase tracking-wider mb-1">04. 실험 기구</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800">단계별 필요 실험 기구</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 flex-1 items-stretch">
+          <div class="border border-slate-200 rounded-xl p-6 bg-white flex flex-col shadow-sm">
+            <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-extrabold text-lg mb-4">1</div>
+            <h3 class="text-lg font-bold text-slate-800 mb-4 pb-2 border-b border-slate-100">산화제 제조 및 냉각</h3>
+            <ul class="space-y-3 text-sm sm:text-base text-slate-700">
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>50 mL 비커</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>얼음 중탕 (Ice-bath)</li>
+            </ul>
+          </div>
+
+          <div class="border border-slate-200 rounded-xl p-6 bg-white flex flex-col shadow-sm">
+            <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-extrabold text-lg mb-4">2</div>
+            <h3 class="text-lg font-bold text-slate-800 mb-4 pb-2 border-b border-slate-100">반응 및 적가</h3>
+            <ul class="space-y-3 text-sm sm:text-base text-slate-700">
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>둥근바닥 플라스크 (Round bottom flask)</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>적가깔때기 (Dropping funnel)</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>끓임쪽</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>가열 교반기 (Hot plate)</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>온도계</li>
+            </ul>
+          </div>
+
+          <div class="border border-slate-200 rounded-xl p-6 bg-white flex flex-col shadow-sm">
+            <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-extrabold text-lg mb-4">3</div>
+            <h3 class="text-lg font-bold text-slate-800 mb-4 pb-2 border-b border-slate-100">분리 및 정제</h3>
+            <ul class="space-y-3 text-sm sm:text-base text-slate-700">
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>분별깔때기 (Separatory funnel)</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>분별증류 장치 (냉각기·어댑터·회수 플라스크)</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>깔때기 및 거름종이</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 8: 실험 전 시약 몰수 계산 및 매뉴얼 오기 비교 -->
+      <!-- ========================================================= -->
+      <section class="slide w-full h-full bg-white flex-col p-6 sm:p-10 md:p-12 slide-scroll overflow-y-auto" data-title="8. 시약 몰수 계산 및 오기 비교">
+        <div class="mb-4">
+          <p class="text-xs sm:text-sm font-bold text-blue-600 uppercase tracking-wider mb-1">05. 실험 전 몰수 계산</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800">시약 몰수 계산 및 매뉴얼 오기 비교</h2>
+        </div>
+
+        <!-- Top Row: CrO3 & H2SO4 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+          <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/70">
+            <p class="text-xs font-bold text-slate-500 mb-1">산화제 (CrO<sub>3</sub>)</p>
+            <p class="text-sm sm:text-base font-bold text-slate-900">
+              2.5 g ÷ 99.99 g/mol = <span class="text-blue-600">0.0250 mol (25.0 mmol)</span>
+            </p>
+          </div>
+          <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/70">
+            <p class="text-xs font-bold text-slate-500 mb-1">진한 H<sub>2</sub>SO<sub>4</sub></p>
+            <p class="text-sm sm:text-base font-bold text-slate-900">
+              1.85 mL × 1.84 g/mL = 3.40 g → ÷ 98.08 g/mol = <span class="text-blue-600">0.0347 mol (34.7 mmol)</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Bottom Comparison Box -->
+        <div class="border border-slate-200 rounded-xl p-5 bg-white flex-1 flex flex-col justify-between">
+          <div class="mb-3">
+            <p class="text-sm font-bold text-slate-800">
+              n-Butyl alcohol 매뉴얼 표기 <span class="text-red-600">"2.3 mL (3.35 g)"</span> 오기 비교
+            </p>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              밀도 0.810 g/mL, 반응비 알코올 : CrO<sub>3</sub> = 3 : 2 → 화학양론 필요량: <strong class="text-slate-700">0.0375 mol (2.78 g / 3.43 mL)</strong>
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-auto">
+            <!-- Case 1 -->
+            <div class="rounded-xl border border-red-200 bg-red-50/50 p-4">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-sm font-bold text-red-700">Case 1 (2.3 mL 기준)</span>
+                <span class="text-xs px-2 py-0.5 rounded bg-red-100 text-red-700 font-semibold">과산화 위험</span>
+              </div>
+              <p class="text-sm text-slate-800 font-semibold">2.3 mL × 0.810 = 1.86 g → <span class="text-red-700 font-bold">0.0251 mol</span></p>
+              <p class="text-xs text-slate-600 mt-1.5">산화제 과량 잔류 → 카복실산 과산화 위험</p>
+            </div>
+
+            <!-- Case 2 -->
+            <div class="rounded-xl border border-blue-300 bg-blue-50/60 p-4">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-sm font-bold text-blue-800">Case 2 (3.35 g 기준 - 채택)</span>
+                <span class="text-xs px-2 py-0.5 rounded bg-blue-600 text-white font-semibold">권장</span>
+              </div>
+              <p class="text-sm text-slate-800 font-semibold">3.35 g ÷ 0.810 = 4.14 mL → <span class="text-blue-700 font-bold">0.0452 mol</span></p>
+              <p class="text-xs text-slate-600 mt-1.5">알코올 과량 → 산화제 완전 소모로 과산화 방지</p>
+            </div>
+          </div>
+
+          <p class="text-xs text-slate-500 mt-3 pt-2.5 border-t border-slate-100">
+            ※ 본 발표의 실험 방법에는 <strong class="text-slate-700">4.14 mL (3.35 g)</strong> 기준으로 반영 (실험 당일 조교님 확인)
+          </p>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 9: 실험 방법 ① - 1단계: 크롬산 산화제 용액 제조 -->
+      <!-- ========================================================= -->
+      <section class="slide w-full h-full bg-white flex-col p-6 sm:p-10 md:p-12 slide-scroll overflow-y-auto" data-title="9. 실험 방법 ① (1단계)">
+        <div class="mb-5 flex items-end justify-between border-b border-slate-200 pb-3">
+          <div>
+            <p class="text-xs sm:text-sm font-bold text-blue-600 uppercase tracking-wider mb-1">06. 실험 방법 ①</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800">1단계: 크롬산 산화제 용액 제조</h2>
+          </div>
+          <span class="hidden sm:inline-block text-xs font-medium text-slate-400">오른쪽: 이유·역할 및 주의사항</span>
+        </div>
+
+        <div class="flex flex-col justify-around flex-1 gap-3">
+          <!-- Step 1 -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center p-3.5 rounded-xl border border-slate-200 bg-white">
+            <div class="md:col-span-7 flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <p class="text-sm sm:text-base font-semibold text-slate-900">50 mL 비커에 CrO<sub>3</sub> 2.5 g (0.0250 mol) + 증류수 6.25 mL 용해</p>
+            </div>
+            <div class="md:col-span-5 md:border-l md:border-slate-200 md:pl-4 text-xs sm:text-sm text-slate-500">
+              활성 산화제 H<sub>2</sub>CrO<sub>4</sub> 제조 / 6가 크로뮴(발암성) 흄후드·장갑 필수
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center p-3.5 rounded-xl border border-slate-200 bg-white">
+            <div class="md:col-span-7 flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <p class="text-sm sm:text-base font-semibold text-slate-900">얼음 6.25 g 첨가하여 냉각</p>
+            </div>
+            <div class="md:col-span-5 md:border-l md:border-slate-200 md:pl-4 text-xs sm:text-sm text-slate-500">
+              황산 첨가 시 발생하는 강한 발열 사전 제어
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center p-3.5 rounded-xl border border-slate-200 bg-white">
+            <div class="md:col-span-7 flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <p class="text-sm sm:text-base font-semibold text-slate-900">진한 H<sub>2</sub>SO<sub>4</sub> 1.85 mL (3.4 g, 0.0347 mol)을 천천히 저어주며 가함</p>
+            </div>
+            <div class="md:col-span-5 md:border-l md:border-slate-200 md:pl-4 text-xs sm:text-sm text-slate-500">
+              급격한 온도 상승 및 산 튀김 방지 (반드시 얼음/물에 산 첨가)
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center p-3.5 rounded-xl border border-slate-200 bg-white">
+            <div class="md:col-span-7 flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
+              <p class="text-sm sm:text-base font-semibold text-slate-900">제조된 용액을 20 °C로 냉각 후 보관</p>
+            </div>
+            <div class="md:col-span-5 md:border-l md:border-slate-200 md:pl-4 text-xs sm:text-sm text-slate-500">
+              산화제 안정화 및 반응 폭주 예방
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 10: 실험 방법 ② - 2단계: 산화 반응 및 실시간 증류 -->
+      <!-- ========================================================= -->
+      <section class="slide w-full h-full bg-white flex-col p-6 sm:p-10 md:p-12 slide-scroll overflow-y-auto" data-title="10. 실험 방법 ② (2단계)">
+        <div class="mb-4 flex items-end justify-between border-b border-slate-200 pb-3">
+          <div>
+            <p class="text-xs sm:text-sm font-bold text-blue-600 uppercase tracking-wider mb-1">06. 실험 방법 ②</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800">2단계: 산화 반응 및 실시간 증류</h2>
+          </div>
+          <span class="hidden sm:inline-block text-xs font-medium text-slate-400">오른쪽: 이유·역할 및 주의사항</span>
+        </div>
+
+        <div class="flex flex-col justify-around flex-1 gap-2.5">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center p-3 rounded-xl border border-slate-200 bg-white">
+            <div class="md:col-span-7 flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <p class="text-sm sm:text-[15px] font-semibold text-slate-900">둥근바닥 플라스크에 1-뷰탄올 4.14 mL (3.35 g) + 물 2.0 mL + 끓임쪽 투입 후 분별증류 장치·적가깔때기 설치</p>
+            </div>
+            <div class="md:col-span-5 md:border-l md:border-slate-200 md:pl-4 text-xs sm:text-sm text-slate-500">
+              끓임쪽: 돌비(Bumping) 방지 / 냉각수는 아래→위 연결
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center p-3 rounded-xl border border-slate-200 bg-white">
+            <div class="md:col-span-7 flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <p class="text-sm sm:text-[15px] font-semibold text-slate-900">적가깔때기에 1단계 크롬산 용액 옮겨 담기</p>
+            </div>
+            <div class="md:col-span-5 md:border-l md:border-slate-200 md:pl-4 text-xs sm:text-sm text-slate-500">
+              반응 속도와 발열을 정밀하게 제어하기 위함
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center p-3 rounded-xl border border-slate-200 bg-white">
+            <div class="md:col-span-7 flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <p class="text-sm sm:text-[15px] font-semibold text-slate-900">증기가 온도계에 도달할 때까지 가열 후 가열 중지</p>
+            </div>
+            <div class="md:col-span-5 md:border-l md:border-slate-200 md:pl-4 text-xs sm:text-sm text-slate-500">
+              반응 개시 온도 확보 후 자체 발열 반응열만 활용
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center p-3 rounded-xl border border-slate-200 bg-white">
+            <div class="md:col-span-7 flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
+              <p class="text-sm sm:text-[15px] font-semibold text-slate-900">크롬산 용액을 15~20분간 천천히 적가</p>
+            </div>
+            <div class="md:col-span-5 md:border-l md:border-slate-200 md:pl-4 text-xs sm:text-sm text-slate-500">
+              알데하이드(bp 74.8 °C) 생성 즉시 증류하여 과산화 차단 / 급속 적가 시 넘침 주의
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center p-3 rounded-xl border border-slate-200 bg-white">
+            <div class="md:col-span-7 flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">5</span>
+              <p class="text-sm sm:text-[15px] font-semibold text-slate-900">끓는 현상이 멈춘 후 가열기로 약 5분간 더 끓여 증류</p>
+            </div>
+            <div class="md:col-span-5 md:border-l md:border-slate-200 md:pl-4 text-xs sm:text-sm text-slate-500">
+              잔여 알데하이드 회수 / 반응 후 청록색 잔류액은 중금속 폐액통 폐기
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 11: 실험 방법 ③ - 3단계: 중화·염석·건조 및 분별증류 -->
+      <!-- ========================================================= -->
+      <section class="slide w-full h-full bg-white flex-col p-6 sm:p-10 md:p-12 slide-scroll overflow-y-auto" data-title="11. 실험 방법 ③ (3단계)">
+        <div class="mb-4 flex items-end justify-between border-b border-slate-200 pb-3">
+          <div>
+            <p class="text-xs sm:text-sm font-bold text-blue-600 uppercase tracking-wider mb-1">06. 실험 방법 ③</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800">3단계: 중화·염석·건조 및 분별증류</h2>
+          </div>
+          <span class="hidden sm:inline-block text-xs font-medium text-slate-400">오른쪽: 이유·역할 및 주의사항</span>
+        </div>
+
+        <div class="flex flex-col justify-around flex-1 gap-2.5">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center p-3 rounded-xl border border-slate-200 bg-white">
+            <div class="md:col-span-7 flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <p class="text-sm sm:text-[15px] font-semibold text-slate-900">두 층의 증류액을 분별깔때기에 옮기고 Na<sub>2</sub>CO<sub>3</sub> 소량 첨가 후 흔듦</p>
+            </div>
+            <div class="md:col-span-5 md:border-l md:border-slate-200 md:pl-4 text-xs sm:text-sm text-slate-500">
+              부반응물(뷰티르산) 및 미량 산 중화 / CO<sub>2</sub> 발생하므로 수시로 콕 열어 감압(Venting)
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center p-3 rounded-xl border border-slate-200 bg-white">
+            <div class="md:col-span-7 flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <p class="text-sm sm:text-[15px] font-semibold text-slate-900">혼합물 속 물 1 mL당 NaCl 0.2 g 첨가 후 격렬히 흔들어 상층(유기층) 분리</p>
+            </div>
+            <div class="md:col-span-5 md:border-l md:border-slate-200 md:pl-4 text-xs sm:text-sm text-slate-500">
+              염석 효과로 물에 녹은 알데하이드를 유기층으로 밀어내어 층 분리 극대화
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center p-3 rounded-xl border border-slate-200 bg-white">
+            <div class="md:col-span-7 flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <p class="text-sm sm:text-[15px] font-semibold text-slate-900">작은 플라스크에 유기층을 받고 무수 MgSO<sub>4</sub> 넣어 건조</p>
+            </div>
+            <div class="md:col-span-5 md:border-l md:border-slate-200 md:pl-4 text-xs sm:text-sm text-slate-500">
+              잔류 수분 제거 / 액체 손실 방지를 위해 최소량만 투입
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center p-3 rounded-xl border border-slate-200 bg-white">
+            <div class="md:col-span-7 flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
+              <p class="text-sm sm:text-[15px] font-semibold text-slate-900">작은 깔때기·거름종이로 MgSO<sub>4</sub> 여과 (DCM 세척 금지)</p>
+            </div>
+            <div class="md:col-span-5 md:border-l md:border-slate-200 md:pl-4 text-xs sm:text-sm text-slate-500">
+              휘발성·소량 액체이므로 DCM 세척 시 순도 저하 및 증류 손실 발생
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center p-3 rounded-xl border border-slate-200 bg-white">
+            <div class="md:col-span-7 flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-slate-800 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">5</span>
+              <p class="text-sm sm:text-[15px] font-semibold text-slate-900">여액을 분별증류하여 74~76 °C 구간 생성물 수득</p>
+            </div>
+            <div class="md:col-span-5 md:border-l md:border-slate-200 md:pl-4 text-xs sm:text-sm text-slate-500">
+              미반응 1-뷰탄올 제거 / 생성물 고인화성이므로 화기 엄금
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 12: 3단계 층 분리 도식 및 폐액 처리 -->
+      <!-- ========================================================= -->
+      <section class="slide w-full h-full bg-white flex-col p-6 sm:p-10 md:p-12 slide-scroll overflow-y-auto" data-title="12. 층 분리 및 폐액 처리">
+        <div class="mb-5">
+          <p class="text-xs sm:text-sm font-bold text-blue-600 uppercase tracking-wider mb-1">07. 층 분리 및 안전 폐기</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800">3단계 층 분리 도식 및 폐액 처리</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 flex-1 items-center">
+          <!-- Left: Separatory Funnel SVG Diagram -->
+          <div class="md:col-span-5 border border-slate-200 rounded-xl p-4 bg-white flex flex-col items-center">
+            <h3 class="text-sm font-bold text-slate-800 mb-2">분별깔때기 층 분리</h3>
+            <svg viewBox="0 0 320 270" class="w-full max-w-[300px] h-auto" role="img" aria-label="분별깔때기 상층 유기층과 하층 수용액층 분리 도식">
+              <!-- Stopper -->
+              <rect x="88" y="10" width="24" height="16" rx="3" fill="#CBD5E1" stroke="#64748B" stroke-width="1.5" />
+              <!-- Funnel Neck -->
+              <rect x="92" y="26" width="16" height="22" fill="#FFFFFF" stroke="#475569" stroke-width="2" />
+              <!-- Upper Layer (Organic) -->
+              <path d="M55,95 C55,68 75,54 100,54 C125,54 145,68 145,95 L138,132 L62,132 Z" fill="#DBEAFE" />
+              <!-- Lower Layer (Aqueous) -->
+              <path d="M62,132 L138,132 L108,200 L92,200 Z" fill="#E2E8F0" />
+              <!-- Interface line -->
+              <line x1="62" y1="132" x2="138" y2="132" stroke="#2563EB" stroke-width="2" stroke-dasharray="4 2" />
+              <!-- Funnel Body Outline -->
+              <path d="M92,48 C68,52 54,70 54,96 L92,200 L92,248 L108,248 L108,200 L146,96 C146,70 132,52 108,48" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round" />
+              <!-- Stopcock -->
+              <rect x="82" y="212" width="36" height="10" rx="3" fill="#475569" />
+              <circle cx="100" cy="217" r="4" fill="#FFFFFF" />
+
+              <!-- Callout: Upper Layer -->
+              <line x1="136" y1="100" x2="170" y2="82" stroke="#2563EB" stroke-width="1.5" />
+              <circle cx="136" cy="100" r="3" fill="#2563EB" />
+              <text x="176" y="76" font-size="12" font-weight="800" fill="#1D4ED8">상층 (유기층 - 수득)</text>
+              <text x="176" y="93" font-size="11" fill="#334155">뷰티르알데하이드</text>
+              <text x="176" y="108" font-size="10.5" fill="#64748B">(밀도 0.802 g/cm³)</text>
+              <text x="176" y="122" font-size="10.5" fill="#64748B">소량 미반응 알코올</text>
+
+              <!-- Callout: Lower Layer -->
+              <line x1="124" y1="162" x2="170" y2="174" stroke="#475569" stroke-width="1.5" />
+              <circle cx="124" cy="162" r="3" fill="#475569" />
+              <text x="176" y="170" font-size="12" font-weight="800" fill="#334155">하층 (수용액층 - 제거)</text>
+              <text x="176" y="187" font-size="11" fill="#475569">물 + NaCl + 중화 염</text>
+              <text x="176" y="202" font-size="10.5" fill="#64748B">(밀도 &gt; 1.1 g/cm³)</text>
+            </svg>
+          </div>
+
+          <!-- Right: Waste Disposal Table -->
+          <div class="md:col-span-7 flex flex-col">
+            <h3 class="text-base font-bold text-slate-800 mb-3">폐액 및 폐기물 분리 배출 기준</h3>
+            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+              <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                <thead>
+                  <tr class="bg-slate-800 text-white">
+                    <th class="py-2.5 px-3.5 font-semibold">발생 폐기물</th>
+                    <th class="py-2.5 px-3.5 font-semibold">배출 폐액통 / 처리 방법</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                  <tr class="bg-red-50/40">
+                    <td class="py-3 px-3.5 font-semibold text-slate-800">2단계 청록색 반응 잔류액<br /><span class="text-xs font-normal text-slate-500">(Cr<sup>3+</sup>/Cr<sup>6+</sup>, H<sub>2</sub>SO<sub>4</sub>)</span></td>
+                    <td class="py-3 px-3.5 font-bold text-red-700">중금속 폐액통 <span class="text-xs font-semibold">(싱크대 절대 금지)</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-3.5 font-semibold text-slate-800">3단계 하층 수용액층<br /><span class="text-xs font-normal text-slate-500">(물, NaCl, Na<sub>2</sub>CO<sub>3</sub>, 염)</span></td>
+                    <td class="py-3 px-3.5 font-semibold text-slate-700">무기 염기성 폐액통</td>
+                  </tr>
+                  <tr class="bg-slate-50/50">
+                    <td class="py-3 px-3.5 font-semibold text-slate-800">여과 후 MgSO<sub>4</sub> 건조제·거름종이</td>
+                    <td class="py-3 px-3.5 font-semibold text-slate-700">흄후드 휘발 후 지정 유기 고형 폐기물통</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-3.5 font-semibold text-slate-800">남은 생성물 및 증류 잔류액</td>
+                    <td class="py-3 px-3.5 font-semibold text-blue-700">비할로젠계 유기 폐액통</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SLIDE 13: 마무리 (흰색 배경) -->
+      <!-- ========================================================= -->
+      <section class="slide w-full h-full bg-white flex-col items-center justify-center text-center p-8 sm:p-12 md:p-16 slide-scroll overflow-y-auto" data-title="13. 마무리 / Q&A">
+        <div class="w-14 h-1.5 bg-blue-600 rounded-full mb-7"></div>
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-slate-900 tracking-tight mb-4">
+          감사합니다
+        </h1>
+        <p class="text-xl sm:text-2xl font-semibold text-slate-500 mb-10">
+          Q&amp;A
+        </p>
+
+        <!-- 4 Compact Safety Reminder Pills -->
+        <div class="flex flex-wrap items-center justify-center gap-3 max-w-3xl">
+          <span class="px-4 py-2 rounded-full bg-slate-100 border border-slate-200 text-slate-800 text-xs sm:text-sm font-bold">
+            흄후드 필수
+          </span>
+          <span class="px-4 py-2 rounded-full bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm font-bold">
+            6가 크로뮴 중금속 폐기
+          </span>
+          <span class="px-4 py-2 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs sm:text-sm font-bold">
+            Na<sub>2</sub>CO<sub>3</sub> CO<sub>2</sub> 감압
+          </span>
+          <span class="px-4 py-2 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs sm:text-sm font-bold">
+            고인화성 화기 엄금
+          </span>
+        </div>
+      </section>
+
+      <!-- Slide Overview / Jump Menu Modal (Inside Stage) -->
+      <div id="overview-modal" class="hidden absolute inset-0 bg-slate-900/50 backdrop-blur-xs z-30 items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg max-h-[85%] flex flex-col overflow-hidden">
+          <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-200">
+            <h3 class="text-base font-bold text-slate-800">슬라이드 목차 이동</h3>
+            <button id="close-overview" type="button" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-800 transition" aria-label="닫기">
+              ✕
+            </button>
+          </div>
+          <div id="overview-list" class="p-3 overflow-y-auto grid grid-cols-1 gap-1.5"></div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Bottom Navigation Control Bar -->
+    <nav class="w-full max-w-[1200px] flex flex-wrap items-center justify-between gap-2 bg-white border border-slate-200 rounded-xl px-4 py-2.5 shadow-sm">
+      <!-- Left: Overview Menu -->
+      <button id="btn-overview" type="button" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
+        <span>☰</span>
+        <span>목차</span>
+      </button>
+
+      <!-- Center: Prev / Counter / Next -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="btn-prev" type="button" class="px-3.5 py-2 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed text-xs sm:text-sm font-semibold transition" aria-label="이전 슬라이드">
+          ← 이전
+        </button>
+        <span id="slide-counter" class="min-w-[64px] text-center text-xs sm:text-sm font-bold text-slate-800">
+          1 / 13
+        </span>
+        <button id="btn-next" type="button" class="px-3.5 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-40 disabled:cursor-not-allowed text-xs sm:text-sm font-semibold transition" aria-label="다음 슬라이드">
+          다음 →
+        </button>
+      </div>
+
+      <!-- Right: Fullscreen Toggle -->
+      <button id="btn-fullscreen" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
+        <span id="fs-icon">⛶</span>
+        <span id="fs-label">전체화면</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Interactive Presentation Script -->
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const totalSlides = slides.length;
+      let currentIndex = 0;
+
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+      const counterEl = document.getElementById('slide-counter');
+      const btnOverview = document.getElementById('btn-overview');
+      const overviewModal = document.getElementById('overview-modal');
+      const overviewList = document.getElementById('overview-list');
+      const closeOverview = document.getElementById('close-overview');
+      const btnFullscreen = document.getElementById('btn-fullscreen');
+      const fsLabel = document.getElementById('fs-label');
+      const stage = document.getElementById('slide-stage');
+
+      /**
+       * Render the active slide and update navigation UI
+       */
+      function showSlide(index) {
+        if (index < 0) index = 0;
+        if (index >= totalSlides) index = totalSlides - 1;
+        currentIndex = index;
+
+        slides.forEach((slide, i) => {
+          slide.classList.toggle('active', i === currentIndex);
+        });
+
+        counterEl.textContent = `${currentIndex + 1} / ${totalSlides}`;
+        btnPrev.disabled = currentIndex === 0;
+        btnNext.disabled = currentIndex === totalSlides - 1;
+        updateOverviewHighlight();
+      }
+
+      /**
+       * Populate slide jump menu
+       */
+      function buildOverviewMenu() {
+        overviewList.innerHTML = '';
+        slides.forEach((slide, idx) => {
+          const title = slide.getAttribute('data-title') || `슬라이드 ${idx + 1}`;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-medium transition flex items-center justify-between hover:bg-slate-100 text-slate-700';
+          btn.dataset.index = idx;
+          btn.innerHTML = `<span>${title}</span><span class="text-xs text-slate-400">${idx + 1}</span>`;
+          btn.addEventListener('click', () => {
+            showSlide(idx);
+            toggleOverview(false);
+          });
+          overviewList.appendChild(btn);
+        });
+      }
+
+      function updateOverviewHighlight() {
+        const items = overviewList.querySelectorAll('button');
+        items.forEach((btn, idx) => {
+          if (idx === currentIndex) {
+            btn.classList.add('bg-blue-50', 'text-blue-700', 'font-bold');
+            btn.classList.remove('text-slate-700');
+          } else {
+            btn.classList.remove('bg-blue-50', 'text-blue-700', 'font-bold');
+            btn.classList.add('text-slate-700');
+          }
+        });
+      }
+
+      function toggleOverview(open) {
+        if (open) {
+          overviewModal.classList.remove('hidden');
+          overviewModal.classList.add('flex');
+        } else {
+          overviewModal.classList.add('hidden');
+          overviewModal.classList.remove('flex');
+        }
+      }
+
+      // Button events
+      btnPrev.addEventListener('click', () => showSlide(currentIndex - 1));
+      btnNext.addEventListener('click', () => showSlide(currentIndex + 1));
+      btnOverview.addEventListener('click', () => toggleOverview(true));
+      closeOverview.addEventListener('click', () => toggleOverview(false));
+      overviewModal.addEventListener('click', (e) => {
+        if (e.target === overviewModal) toggleOverview(false);
+      });
+
+      // Keyboard navigation (Left, Right, Space, Escape)
+      document.addEventListener('keydown', (e) => {
+        if (!overviewModal.classList.contains('hidden')) {
+          if (e.key === 'Escape') toggleOverview(false);
+          return;
+        }
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+          e.preventDefault();
+          showSlide(currentIndex + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          showSlide(currentIndex - 1);
+        }
+      });
+
+      // Touch swipe navigation for mobile/tablet
+      let touchStartX = 0;
+      stage.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      stage.addEventListener('touchend', (e) => {
+        const diff = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(diff) > 50) {
+          if (diff < 0) showSlide(currentIndex + 1);
+          else showSlide(currentIndex - 1);
+        }
+      }, { passive: true });
+
+      // Fullscreen toggle
+      btnFullscreen.addEventListener('click', () => {
+        try {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen();
+          } else {
+            document.exitFullscreen();
+          }
+        } catch (err) {
+          console.error('Fullscreen toggle error:', err);
+        }
+      });
+
+      document.addEventListener('fullscreenchange', () => {
+        fsLabel.textContent = document.fullscreenElement ? '종료' : '전체화면';
+      });
+
+      // Initialize
+      buildOverviewMenu();
+      showSlide(0);
+    })();
+  </script>
+</body>
+</html>
